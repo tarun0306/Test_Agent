@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+  echo "Please source ./activate instead of executing it."
+  exit 1
+fi
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="${project_root}/bin:${PATH}"
+
+if [[ -n "${VENV_DIR:-}" && -f "${VENV_DIR}/bin/activate" ]]; then
+  source "${VENV_DIR}/bin/activate"
+elif [[ -f "${project_root}/.venv/bin/activate" ]]; then
+  source "${project_root}/.venv/bin/activate"
+elif [[ -f "${project_root}/venv/bin/activate" ]]; then
+  source "${project_root}/venv/bin/activate"
+fi
+
+if [[ -f "${project_root}/bin/setup-completions" ]]; then
+  source "${project_root}/bin/setup-completions"
+fi

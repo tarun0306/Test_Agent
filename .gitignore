@@ -1,0 +1,40 @@
+# Environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node
+node_modules/
+
+# Java
+*.class
+*.jar
+
+# C# / C++
+obj/
+bin/
+
+# IDEs
+.vscode/
+.idea/
+.vs/
+.settings/
+nbproject/
+
+# OS and temp
+.DS_Store
+*.log
+*.aux
+*.out
+
+# Hidden system files
+.*
+
+# Do not ignore this file
+!.gitignore
